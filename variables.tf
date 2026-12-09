@@ -13,6 +13,9 @@ Optional:
         - instance_type (required)
     - instances_to_exclude (block):
         - instances (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -28,6 +31,10 @@ EOT
     instances_to_exclude = optional(list(object({
       instances = set(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 

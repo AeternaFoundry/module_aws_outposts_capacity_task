@@ -21,5 +21,13 @@ resource "aws_outposts_capacity_task" "outposts_capacity_tasks" {
       instances = instances_to_exclude.value.instances
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
